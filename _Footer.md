@@ -23,7 +23,7 @@
 
 √定制新主题、改变目录原有默认属性
 
-√安装 Extensions，扩展 sphinx 的功能，启用 Google Analytics
+√安装并启用 Google Analytics Extension
 
 ## 高阶要求
 

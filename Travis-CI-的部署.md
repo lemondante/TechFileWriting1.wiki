@@ -10,59 +10,33 @@
 
 # 撰写 .travis.yml 文件
 
-`language: python`
+```
+language: python
 
-</br>
+branches:
+  only:
+  - main    # 需要编译的分支
 
-`branches:`
-
-  `only:`
-
-  `- main    # 需要编译的分支`
-
-</br>
-
-`install:`
-
-</br>
+install:
   
- `- pip install sphinx # sphinx`
+ - pip install sphinx # sphinx
+ - pip install recommonmark 
+ - pip install sphinx-rtd-theme
+ - pip install oe-sphinx-theme
 
- `- pip install recommonmark `
+script:
+ - cd googleanalytics
+ - python setup.py install #google analytics
+ - cd ..
+ - make html
 
- `- pip install sphinx-rtd-theme`
-
- `- pip install oe-sphinx-theme`
-
-</br>
-
-`script:`
-
- `- cd googleanalytics`
-
- `- python setup.py install #google analytics`
-
- `- cd ..`
-
- `- make html`
-
-</br>
-
-`deploy:`
-
-  `provider: pages`
-
-  `skip-cleanup: true`
-
-  `github-token: $GITHUB_TOKEN # github 上的token环境变量 #在网页上手动设置`
-
-  `local-dir: ./_build/html # 根据情况自定义到静态文件输出目录，是main里的目录`
-
-  `target-branch: gh-pages`
-
-  `verbose: true`
-
-  `on:
-
-    branch: main #main提交时才会运行`
-
+deploy:
+  provider: pages
+  skip-cleanup: true
+  github-token: $GITHUB_TOKEN # github 上的token环境变量 #在网页上手动设置
+  local-dir: ./_build/html # 根据情况自定义到静态文件输出目录，是main里的目录
+  target-branch: gh-pages
+  verbose: true
+  on:
+    branch: main #main提交时才会运行
+```

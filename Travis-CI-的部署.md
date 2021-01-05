@@ -62,7 +62,7 @@
 
   `verbose: true`
 
-  `on:`
+  `on:
 
-    `branch: main #main提交时才会运行`
+    branch: main #main提交时才会运行`
 
